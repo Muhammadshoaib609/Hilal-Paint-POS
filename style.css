@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Receipt Box with Double Border */
+.receipt-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border: 4px double #1e293b;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.shop-header {
+    text-align: center;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+
+.shop-header h1 {
+    color: #0f172a;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.shop-header p {
+    color: #475569;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.shop-header small {
+    color: #64748b;
+}
+
+.customer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.customer-info input {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+.meta-text {
+    text-align: right;
+    color: #334155;
+}
+
+.input-section {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.input-section input {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    width: 100%;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.add-btn { background: #0284c7; }
+.add-btn:hover { background: #0369a1; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.totals-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-top: 2px solid #1e293b;
+    padding-top: 15px;
+    margin-bottom: 25px;
+}
+
+.discount-box input {
+    width: 90px;
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+.summary {
+    text-align: right;
+    min-width: 220px;
+}
+
+.summary p {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.grand-total {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #94a3b8;
+    color: #0f172a;
+    font-size: 18px;
+}
+
+.receipt-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.signature-line {
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.print-btn {
+    flex: 1;
+    background: #16a34a;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.new-btn {
+    background: #ef4444;
+    padding: 12px 20px;
+    font-size: 15px;
+}
+
+/* Hide Buttons & Input Boxes When Printing Receipt */
+@media print {
+    body { background: white; padding: 0; }
+    .receipt-box { box-shadow: none; width: 100%; max-width: 100%; }
+    .no-print { display: none !important; }
+    .customer-info input { border: none; font-weight: bold; }
+}

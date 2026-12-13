@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilal Paint House - POS Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="receipt-box">
+        <!-- ========================================== -->
+        <!-- CUSTOMIZE SHOP HEADER HERE FOR ANY CLIENT  -->
+        <!-- ========================================== -->
+        <div class="shop-header">
+            <h1>HILAL PAINT HOUSE</h1>
+            <p>Quality Paints, Hardware & Sanitary Store</p>
+            <small>Main Bazar | Contact: 0300-0000000</small>
+        </div>
+
+        <!-- Invoice Info & Customer Name -->
+        <div class="customer-info">
+            <div>
+                <label>Customer Name:</label>
+                <input type="text" id="customer-name" placeholder="Enter Customer Name">
+            </div>
+            <div class="meta-text">
+                <p><strong>Invoice #:</strong> <span id="inv-no">INV-101</span></p>
+                <p><strong>Date:</strong> <span id="current-date"></span></p>
+            </div>
+        </div>
+
+        <!-- Item Entry Section (Hidden When Printing) -->
+        <div class="input-section no-print">
+            <input type="text" id="item-name" placeholder="Item (e.g. Wall Emulsion)">
+            <input type="number" id="item-qty" placeholder="Qty" min="1">
+            <input type="number" id="item-price" placeholder="Price (Rs)">
+            <button onclick="addItem()" class="add-btn">Add</button>
+        </div>
+
+        <!-- Receipt Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Item Description</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="bill-items"></tbody>
+        </table>
+
+        <!-- Totals & Discount Section -->
+        <div class="totals-section">
+            <div class="discount-box no-print">
+                <label>Discount (Rs):</label>
+                <input type="number" id="discount-input" value="0" min="0" oninput="updateTotals()">
+            </div>
+
+            <div class="summary">
+                <p>Subtotal: <span>Rs. <strong id="subtotal">0</strong></span></p>
+                <p>Tax (10%): <span>Rs. <strong id="tax">0</strong></span></p>
+                <p>Discount: <span>- Rs. <strong id="discount-display">0</strong></span></p>
+                <h3 class="grand-total">Grand Total: Rs. <span id="grand-total">0</span></h3>
+            </div>
+        </div>
+
+        <!-- Signature & Footer -->
+        <div class="receipt-footer">
+            <p class="thanks">Thank you for shopping at Hilal Paint House!</p>
+            <div class="signature-line">
+                <span>_______________________</span>
+                <p>Authorized Signature & Stamp</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons (Hidden When Printing) -->
+        <div class="actions no-print">
+            <button onclick="window.print()" class="print-btn">Print Receipt</button>
+            <button onclick="newBill()" class="new-btn">New Bill</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
